@@ -64,6 +64,8 @@ export class FormUtils {
                     return `Invalid format ${e}.`;
                 case 'emailTaken':
                     return 'Email is already taken.';
+                case 'noStrider':
+                    return 'Username cannot be "strider".';
                 default:
                     return `Invalid field ${e}.`;
             }
@@ -90,4 +92,10 @@ export class FormUtils {
         }
         return null;
     }
+
+    static noStrider(control: AbstractControl): ValidationErrors | null {
+        const formValue = control.value;
+        return formValue == 'strider' ? { noStrider: true } : null;
+    }
+
 }
